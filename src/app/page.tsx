@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Lenis from "lenis";
+import WhatsAppChat from "@/components/WhatsAppChat";
 import { agenda, reel, dias, faq, fotos, FONE, ENDERECO, horarios, INSTAGRAM, manifesto, modalidades, planos, waLink } from "@/lib/data";
 
 const Scene3D = dynamic(() => import("@/components/Scene3D"), { ssr: false });
@@ -196,8 +197,7 @@ export default function Home() {
         </div>
         <small>© 2026 Academia Mega Forma — Curimatá, PI</small>
       </footer>
-
-      <a className="btn wa" href={waLink()} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">WhatsApp</a>
+      <WhatsAppChat />
     </>
   );
 }
