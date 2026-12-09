@@ -173,3 +173,7 @@ footer .giant { font-size:clamp(160px,31vw,560px); }
   .agenda li { grid-template-columns:96px 1fr; } .agenda .h { font-size:30px; }
   footer .giantwrap { height:34vw; } footer .giant { font-size:42vw; }
 }
+
+.totop{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0b0b0b;color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s,color .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:#e5262b;color:#fff}

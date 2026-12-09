@@ -7,6 +7,15 @@ import { waLink } from "@/lib/data"
 export default function WhatsAppChat() {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState("")
+  const [far, setFar] = useState(false)
+
+  // Botão de voltar ao topo aparece depois de rolar um pouco.
+  useEffect(() => {
+    const on = () => setFar(scrollY > innerHeight * 1.2)
+    on()
+    addEventListener("scroll", on, { passive: true })
+    return () => removeEventListener("scroll", on)
+  }, [])
 
   // Abre sozinho uma vez por visita (só em telas largas: no celular cobriria o conteúdo).
   useEffect(() => {
@@ -40,6 +49,7 @@ export default function WhatsAppChat() {
 
   return (
     <div className="wa">
+      <button type="button" className={`totop${far ? " show" : ""}`} onClick={() => scrollTo({ top: 0, behavior: "smooth" })} aria-label="Voltar ao início" tabIndex={far ? 0 : -1}>↑</button>
       {open && (
         <form className="wa-box" onSubmit={send} role="dialog" aria-label="Conversar no WhatsApp">
           <header>
