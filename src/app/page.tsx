@@ -195,7 +195,7 @@ export default function Home() {
           <div className="giant st">MEGA</div>
           <div id="slot-foot" className="slot-foot" />
         </div>
-        <small>© 2026 Academia Mega Forma — Curimatá, PI</small>
+        <small>© 2026 Academia Mega Forma — Curimatá, PI · Desenvolvido por <b>MarcosLab</b></small>
       </footer>
       <WhatsAppChat />
     </>
